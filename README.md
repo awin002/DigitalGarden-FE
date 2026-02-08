@@ -1,36 +1,31 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# DigitalGarden Frontend
 
-## Getting Started
+## About This App
 
-First, run the development server:
+個人用の公開されているワークスペース
+[DigitalGarden](https://nejimaki-radio.com/digital-garden-blog-indie-website-personal-internet/)
+の文化をもとに自分にポートレートを育てるための基盤
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+雑多なものはcosenseに、まとめたものはこっちに投げる
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Project Structure
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## memo
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### 初期機能 機能を２つ
 
-## Learn More
+- scraps/scrap mdでかけるテンプレ
+- writtings　scrapのindex
+- Lists listのindex
 
-To learn more about Next.js, take a look at the following resources:
+- reference　画像管理 eagle的な立ち位置
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### 頭に入れておきたいこと、
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+publicであること、他人に説明できる前提で、
 
-## Deploy on Vercel
+git commit コミットメッセを一目でわかりやすくする
+https://qiita.com/hhujk5/items/09d2d8aa299528f03ed2
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+lighthouse ci 入れてみたいけどあとで
+https://github.com/GoogleChrome/lighthouse-ci?tab=readme-ov-file
