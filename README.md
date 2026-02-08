@@ -22,10 +22,20 @@
 
 ### 頭に入れておきたいこと、
 
-publicであること、他人に説明できる前提で、
+- publicであること、他人に説明できる前提で、
 
-git commit コミットメッセを一目でわかりやすくする
+- git commit コミットメッセを一目でわかりやすくする
 https://qiita.com/hhujk5/items/09d2d8aa299528f03ed2
+```
+# :bug: 🐛 バグ修正 (fix)
+# :sparkles: ✨ 部分的な機能追加 (feat)
+# :memo: 📝 ドキュメント修正 (docs)
+# :lipstick: 💄 Lintエラーの修正やコードスタイルの修正 (style)
+# :recycle: ♻️ リファクタリング (refactor)
+# :rocket: 🚀 パフォーマンス改善 (perf)
+# :green_heart: 💚 テストやCIの修正・改善 (test)
+# :bento: 🍱 依存パッケージなどのアップデート (chore)
+```
 
-lighthouse ci 入れてみたいけどあとで
+- lighthouse ci あとで
 https://github.com/GoogleChrome/lighthouse-ci?tab=readme-ov-file
