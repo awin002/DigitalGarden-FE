@@ -13,11 +13,11 @@
 ## memo
 
 ### 初期機能 機能を２つ
-
+scrap機能
 - scraps/scrap mdでかけるテンプレ
 - writtings　scrapのindex
 - Lists listのindex
-
+リファレンス機能
 - reference　画像管理 eagle的な立ち位置
 
 ### 頭に入れておきたいこと、
@@ -39,3 +39,7 @@ https://qiita.com/hhujk5/items/09d2d8aa299528f03ed2
 
 - lighthouse ci あとで
 https://github.com/GoogleChrome/lighthouse-ci?tab=readme-ov-file
+
+
+### やったこと 
+tailwind　token化　→デザイン時にtokenの表に合わせてデザインする。
