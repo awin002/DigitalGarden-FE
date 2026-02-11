@@ -43,3 +43,17 @@ https://github.com/GoogleChrome/lighthouse-ci?tab=readme-ov-file
 
 ### やったこと 
 tailwind　token化　→デザイン時にtokenの表に合わせてデザインする。
+
+
+
+### Tasks
+
+- scrap詳細ページ  
+md表示  
+md編集(auth認証→編集ボタン表示)  
+保存(prisma実装後)
+- scraps index  
+prisma からリストを受け取る
+- prisma仕様決める
+
+
