@@ -57,3 +57,73 @@ prisma からリストを受け取る
 - prisma仕様決める
 
 
+
+### LLMに投げるよう
+
+
+### docker
+docker-compose.yml はローカル用の Postgres 用です。DB は Neon 利用を推奨しています。
+
+### Database / Prisma（Neon）
+
+- DB には [Neon](https://neon.tech/)（サーバーレス Postgres）を使用します。
+- **2 本の接続文字列**を使い分けます:
+  - **DATABASE_URL**（Pooled・ホストに `-pooler` が含まれる）— アプリ・Prisma Client 用
+  - **DIRECT_URL**（Direct・`-pooler` なし）— Prisma CLI（migrate / db push）用
+
+#### セットアップ
+
+1. [Neon コンソール](https://console.neon.tech/)でプロジェクトを作成し、**Connect** から次の 2 つをコピーします:
+   - **Pooled connection** → `DATABASE_URL`
+   - **Direct connection** → `DIRECT_URL`
+
+2. `.env` または `.env.local` に設定します:
+
+   ```bash
+   # Neon: Pooled（アプリ用）
+   DATABASE_URL="postgresql://[user]:[password]@[endpoint]-pooler.[region].aws.neon.tech/[dbname]?sslmode=require"
+
+   # Neon: Direct（Prisma CLI 用）
+   DIRECT_URL="postgresql://[user]:[password]@[endpoint].[region].aws.neon.tech/[dbname]?sslmode=require"
+   ```
+
+   接続が遅い場合は `DATABASE_URL` に `&connect_timeout=15` を追加してください。
+
+3. Prisma Client の生成とマイグレーション:
+
+   ```bash
+   pnpm prisma:generate
+   pnpm prisma:migrate:deploy
+   ```
+
+   マイグレーション開発時は `pnpm prisma:migrate:dev` を使用します。  
+   Prisma CLI は `prisma.config.ts` で `DIRECT_URL` を参照します。`.env.local` だけを使う場合は、`dotenv -e .env.local -- pnpm prisma:migrate:deploy` のように実行してください。
+
+4. 本番（Vercel 等）では、環境変数に `DATABASE_URL` と `DIRECT_URL`（デプロイ時の migrate 用）を設定してください。
+
+#### API エンドポイント
+
+- 一覧・作成: `GET /api/scraps`, `POST /api/scraps`
+- 詳細・更新・削除: `GET /api/scraps/[id]`, `PATCH /api/scraps/[id]`, `DELETE /api/scraps/[id]`
+
+サンプル:
+
+```bash
+# 一覧取得 (公開済みのみ・1ページ目・10件)
+curl "http://localhost:3000/api/scraps?page=1&limit=10"
+
+# 記事作成
+curl -X POST "http://localhost:3000/api/scraps" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "title": "First scrap",
+    "body": "Hello, Digital Garden!",
+    "published": true
+  }'
+
+# id で取得
+curl "http://localhost:3000/api/scraps/<ARTICLE_ID>"
+```
+
+pnpm prisma:generate
+pnpm prisma:migrate:dev
